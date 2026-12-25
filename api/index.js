@@ -86,7 +86,7 @@ iex $script
                 </div>
                 <p>Kích hoạt bản quyền vĩnh viễn cho Windows và Office thông qua script gốc từ repo GitHub.</p>
                 <div class="terminal-box" onclick="copyMAS()" id="masBox">
-                    <span>irm https://freddy-utility.vercel.app/api/index?raw=1 | iex</span>
+                    <span>irm https://freddy-utility-two.vercel.app/api/index?raw=1 | iex</span>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
                 </div>
                 <div class="btn-group" style="flex-direction: row;">
@@ -137,7 +137,7 @@ iex $script
     </div>
     <script>
         function copyMAS() {
-            const cmd = "irm https://freddy-utility.vercel.app/api/index?raw=1 | iex";
+            const cmd = "irm https://freddy-utility-two.vercel.app/api/index?raw=1 | iex";
             navigator.clipboard.writeText(cmd).then(() => {
                 const box = document.getElementById('masBox');
                 const originalHTML = box.innerHTML;
