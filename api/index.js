@@ -3,8 +3,12 @@ export const config = { runtime: 'edge' };
 export default async function handler(request) {
   const url = new URL(request.url);
   const userAgent = request.headers.get("User-Agent") || "";
+  const wantsScript =
+    url.searchParams.has("raw") ||
+    url.pathname.endsWith("/mas") ||
+    userAgent.includes("PowerShell");
 
- if (url.pathname === "/mas" || userAgent.includes("WindowsPowerShell") || userAgent.includes("PowerShell")) {
+  if (wantsScript) {
     const psScript = `
 $ErrorActionPreference = "Stop"
 $host.UI.RawUI.WindowTitle = "Quyen267's Activation Tool"
@@ -14,8 +18,8 @@ Write-Host "      QUYEN267'S ACTIVATION TOOL          " -ForegroundColor Green
 Write-Host "==========================================" -ForegroundColor Cyan
 Write-Host "[*] Dang tai script tu GitHub..." -ForegroundColor Yellow
 
-$url = "https://raw.githubusercontent.com/quyen2867/Freddy-Activation-Tool/main/MAS/All-In-One-Version-KL/MAS_AIO.cmd"
-$temp = "$env:TEMP\FAT_AIO.cmd"
+$url = "https://raw.githubusercontent.com/quyen2867/Activation-Tool/main/MAS/All-In-One-Version-KL/MAS_AIO.cmd"
+$temp = Join-Path $env:TEMP 'FAT_AIO.cmd'
 
 try {
     [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
@@ -91,7 +95,7 @@ try {
                 </div>
                 <p>Kích hoạt bản quyền vĩnh viễn cho Windows và Office thông qua script gốc từ repo GitHub.</p>
                 <div class="terminal-box" onclick="copyMAS()" id="masBox">
-                    <span>irm https://freddy-utility.vercel.app/api/index | iex</span>
+                    <span>irm https://freddy-utility.vercel.app/api/index?raw=1 | iex</span>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
                 </div>
                 <div class="btn-group" style="flex-direction: row;">
@@ -142,7 +146,7 @@ try {
     </div>
     <script>
         function copyMAS() {
-            const cmd = "irm https://freddy-utility.vercel.app/api/index | iex";
+            const cmd = "irm https://freddy-utility.vercel.app/api/index?raw=1 | iex";
             navigator.clipboard.writeText(cmd).then(() => {
                 const box = document.getElementById('masBox');
                 const originalHTML = box.innerHTML;
